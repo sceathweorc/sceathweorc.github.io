@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+/* Palette colours are Smiduweorc's (src/theme.ts there, copied here).
+   --color-theme-comment is under 4.5:1 on Moss and both Monochromes, so it
+   only draws lines. Text uses text-secondary or brighter. */
+@theme {
+	/* Fallbacks only: theme.ts overwrites these on :root at runtime. */
+	--color-theme-bg: #16150f;
+	--color-theme-panel: #26241c;
+	--color-theme-border: #3c382b;
+	--color-theme-comment: #988b72;
+	--color-theme-text-secondary: #bcaf96;
+	--color-theme-text: #dcd2bc;
+	--color-theme-text-primary: #f7f0e1;
+	--color-theme-accent: #e0b04a;
+
+	/* Loaded in main.tsx. display = headings, sans = prose, mono = repo
+	   names, hand = Bagworm's speech. */
+	--font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+	--font-sans: "IBM Plex Sans", system-ui, sans-serif;
+	--font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+	--font-hand: "Shantell Sans Variable", "Comic Sans MS", cursive;
+
+	/* Order tags on the bench: the smallest text on the site, held at the
+	   11px floor. */
+	--text-tag: 0.6875rem;
+	--text-tag--line-height: 1rem;
+}
+
+html {
+	font-family: var(--font-sans);
+	background: var(--color-theme-bg);
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-theme-accent);
+	outline-offset: 3px;
+}
+
+* {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Bagworm's two frames (forge/Bagworm.tsx). data-scheme is set by theme.ts,
+   and before first paint by index.html; with neither, the default palette is
+   dark. */
+html:not([data-scheme="light"]) .mascot-light,
+html[data-scheme="light"] .mascot-dark {
+	display: none;
+}
+
+/* First visit: index.html sets data-gate before anything paints and App
+   takes it off once Bagworm's greeting is up. In between, this is the same
+   blank page the greeting is drawn on. It lifts by itself after a while, so a
+   script that never arrives does not leave the page covered for good. */
+html[data-gate] body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 59;
+	background: var(--color-theme-bg);
+	animation: gate-cover-lift 0.4s 8s forwards;
+}
+@keyframes gate-cover-lift {
+	to { opacity: 0; visibility: hidden; }
+}
+
+/* The forge (src/forge/). Components only add these classes when motion is
+   allowed; the media query is there so a stray one still never moves. */
+
+.forge-drawer {
+	transition: transform 0.35s ease-out;
+}
+.forge-drawer-open {
+	transform: translateY(38%);
+}
+
+/* Firelight from the forge mouth below the frame: one direction, a long
+   falloff, the full width of the room. It rises on the last line. */
+.forge-glow {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		to top,
+		color-mix(in srgb, var(--color-theme-accent) 20%, transparent) 0%,
+		color-mix(in srgb, var(--color-theme-accent) 11%, transparent) 14%,
+		color-mix(in srgb, var(--color-theme-accent) 5%, transparent) 30%,
+		color-mix(in srgb, var(--color-theme-accent) 1.5%, transparent) 46%,
+		transparent 60%
+	);
+	transform-origin: 50% 100%;
+	transition: transform 1.2s ease-out;
+}
+.forge-glow-open {
+	transform: scaleY(1.5);
+}
+
+/* The stamp keeps its centring translate in every frame. */
+.forge-stamp {
+	transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.forge-glow {
+		animation: forge-flicker 2.4s ease-in-out infinite;
+	}
+
+	/* One swing per 1.1s, pivoting on the can's base. The drawing is three
+	   and a half times taller than wide, so a couple of degrees at the base
+	   is already a full swing at the hammer. The sparks share the
+	   period and appear at the moment the hammer comes down (35%). */
+	.forge-swing {
+		transform-origin: 50% 100%;
+		animation: forge-swing 1.1s ease-in-out infinite;
+	}
+	.forge-spark {
+		opacity: 0;
+		animation: forge-spark 1.1s linear infinite;
+	}
+
+	/* StraySparks: one-shot, 900ms, the length StraySparks.tsx waits before
+	   removing the burst. */
+	.forge-stray {
+		opacity: 0;
+		animation: forge-stray 0.9s ease-out both;
+	}
+
+	.forge-waddle {
+		display: block;
+		animation: forge-waddle 1s ease-in-out;
+	}
+	.forge-scuttle {
+		animation: forge-scuttle 3.6s linear both;
+	}
+	.forge-stamp {
+		animation: forge-stamp 0.5s ease-out both;
+	}
+	.forge-drop {
+		animation: forge-drop 0.6s ease-out both;
+	}
+	.forge-sheath {
+		animation: forge-sheath 0.5s 0.2s ease-out both;
+	}
+	.forge-leave {
+		animation: forge-leave 1.2s 0.4s ease-in both;
+	}
+}
+
+@keyframes forge-flicker {
+	0%, 100% { opacity: 0.75; }
+	40% { opacity: 1; }
+	70% { opacity: 0.85; }
+}
+@keyframes forge-swing {
+	0%, 45%, 100% { transform: rotate(0deg); }
+	25% { transform: rotate(-2deg); }
+	35% { transform: rotate(1deg); }
+}
+@keyframes forge-spark {
+	0%, 34% { opacity: 0; transform: none; }
+	35% { opacity: 1; transform: none; }
+	70%, 100% { opacity: 0; transform: var(--to); }
+}
+@keyframes forge-stray {
+	0% { opacity: 1; transform: none; }
+	70% { opacity: 0.8; }
+	100% { opacity: 0; transform: var(--to); }
+}
+@keyframes forge-waddle {
+	0%, 100% { transform: none; }
+	25% { transform: translateY(-2px) rotate(-4deg); }
+	50% { transform: rotate(3deg); }
+	75% { transform: translateY(-2px) rotate(-2deg); }
+}
+@keyframes forge-scuttle {
+	from { transform: translateX(-55vw); }
+	to { transform: translateX(55vw); }
+}
+@keyframes forge-stamp {
+	from { opacity: 0; transform: translateX(-50%) scale(1.1); }
+	to { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+@keyframes forge-drop {
+	from { opacity: 0; transform: translateY(-40px); }
+	to { opacity: 1; transform: none; }
+}
+@keyframes forge-sheath {
+	from { opacity: 0; transform: translateY(-70px); }
+	to { opacity: 1; transform: none; }
+}
+@keyframes forge-leave {
+	from { opacity: 1; transform: none; }
+	to { opacity: 0; transform: translateX(-80vw) rotate(-25deg); }
+}
