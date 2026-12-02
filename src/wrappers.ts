@@ -17,13 +17,21 @@ export type Wrapper = {
 export const HOST_NAME: Record<HostKey, string> = {
 	"dung-beetle": "Dung Beetle",
 	aphid: "Aphid",
+	"rove-beetle": "Rove Beetle",
 };
 
 // Written before the org existed and still on a personal account. When one
 // moves here, change its href and leave the rest.
 const STRAY = "https://github.com/grmlqSOTFTtk";
 
-export const STRAYS: Wrapper[] = [
+export const WRAPPERS: Wrapper[] = [
+	{
+		name: "discord-rove-beetle",
+		host: "rove-beetle",
+		target: "Discord REST API v10, generated from Discord's OpenAPI spec",
+		stage: "On npm as smiduweorc-discord-utcp. REST only.",
+		href: "https://github.com/sceathweorc/discord-rove-beetle",
+	},
 	{
 		name: "strava-dung-beetle",
 		host: "dung-beetle",

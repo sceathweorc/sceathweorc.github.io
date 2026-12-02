@@ -4,9 +4,9 @@ import { Workshop } from "./forge/Workshop";
 import { hasBeenGreeted, markGreeted } from "./greeting";
 import { SettingsButton } from "./SettingsButton";
 import { initializeTheme, type Theme } from "./theme";
-import { HOST_NAME, STRAYS } from "./wrappers";
 
 const SMIDUWEORC = "https://github.com/Smiduweorc";
+const SCEATHWEORC = "https://github.com/sceathweorc";
 
 function Link({ href, children }: { href: string; children: ReactNode }) {
 	return (
@@ -26,45 +26,6 @@ function Heading({ children }: { children: ReactNode }) {
 		<h2 className="font-display mt-10 mb-3 border-b border-theme-comment pb-1 text-2xl font-semibold text-theme-text-primary">
 			{children}
 		</h2>
-	);
-}
-
-// A list rather than a table so each row can stack into a card on a phone.
-// The column labels are a header row from sm up, and per-field labels below.
-// Each row is its own grid, so every column needs a fixed width to line up;
-// the first fits newYorkTimes-dung-beetle, the longest name, in Plex Mono.
-function Strays() {
-	const grid = "sm:grid sm:grid-cols-[14rem_7rem_1fr_11rem] lg:grid-cols-[16rem_9rem_1fr_16rem] sm:gap-x-4";
-	return (
-		<div className="border border-theme-border bg-theme-panel text-[0.925rem]">
-			<div aria-hidden="true" className={`hidden ${grid} border-b border-theme-border px-3 py-2 font-semibold text-theme-text-secondary`}>
-				<span>Wrapper</span>
-				<span>Host</span>
-				<span>Wraps</span>
-				<span>Stage</span>
-			</div>
-			<ul>
-				{STRAYS.map((w) => (
-					<li key={w.name} className={`${grid} border-b border-theme-border px-3 py-2.5 last:border-b-0`}>
-						<span className="font-mono whitespace-nowrap">
-							<Link href={w.href}>{w.name}</Link>
-						</span>
-						<span className="block">
-							<span className="text-theme-text-secondary sm:sr-only">Host: </span>
-							{HOST_NAME[w.host]}
-						</span>
-						<span className="block">
-							<span className="sr-only">Wraps: </span>
-							{w.target}
-						</span>
-						<span className="block text-theme-text-secondary">
-							<span className="sr-only">Stage: </span>
-							{w.stage}
-						</span>
-					</li>
-				))}
-			</ul>
-		</div>
 	);
 }
 
@@ -99,10 +60,21 @@ function App() {
 						<h1 className="font-display mb-2 text-4xl font-semibold text-theme-text-primary sm:text-5xl">
 							Sceathweorc
 						</h1>
-						<p className="max-w-prose">
+						<p className="mb-3 max-w-prose">
 							Wrappers that fit <Link href="https://smiduweorc.github.io/">Smiduweorc</Link> projects
-							to one specific API, database, framework or tool.
+							to one specific API, database, framework or tool. The repos are on GitHub
+							at <Link href={SCEATHWEORC}>github.com/sceathweorc</Link>.
 						</p>
+						<dl className="grid max-w-prose gap-x-4 gap-y-1 text-[0.925rem] sm:grid-cols-[9rem_1fr]">
+							<dt className="font-semibold text-theme-text-primary">
+								<Link href={SMIDUWEORC}>Smiduweorc</Link>
+							</dt>
+							<dd>General tools, each made once for any target: Dung Beetle, Aphid, Rove Beetle and the rest.</dd>
+							<dt className="font-semibold text-theme-text-primary">
+								<Link href={SCEATHWEORC}>Sceathweorc</Link>
+							</dt>
+							<dd>This org. Each repo takes one of those tools and fits it to a single named target, like Discord or Strava.</dd>
+						</dl>
 					</header>
 
 					<main>
@@ -147,14 +119,6 @@ function App() {
 							</div>
 						</section>
 
-						<section>
-							<Heading>Strays</Heading>
-							<p className="mb-4 max-w-prose">
-								These were written before the org existed and still live on a personal account.
-								Host is the Smiduweorc project each one is built on.
-							</p>
-							<Strays />
-						</section>
 
 						<section>
 							<Heading>Lore</Heading>
@@ -166,7 +130,7 @@ function App() {
 					</main>
 
 					<footer className="mt-12 text-sm text-theme-text-secondary">
-						Same people and same opinions as <Link href={SMIDUWEORC}>Smiduweorc</Link>. ISC.
+						<Link href={SCEATHWEORC}>Sceathweorc on GitHub</Link>. Same people and same opinions as <Link href={SMIDUWEORC}>Smiduweorc</Link>, a separate org. ISC.
 					</footer>
 				</div>
 

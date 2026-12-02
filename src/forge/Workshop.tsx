@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "../media";
-import { STRAYS, type Wrapper } from "../wrappers";
+import { WRAPPERS, type Wrapper } from "../wrappers";
 import { Plate } from "./artwork";
 import { Smith } from "./Bagworm";
 import { StraySparks } from "./StraySparks";
@@ -8,7 +8,7 @@ import { StraySparks } from "./StraySparks";
 // The bench. Each order is carried by the insect it is built on, drawer to
 // drawer, left to right, and Bagworm hammers at the fitting drawer. It is a
 // toy: every order goes all the way to the rack whatever its real stage, and
-// the table under it says the real stage. Decoration only, so aria-hidden;
+// it is not a list of real stages. Decoration only, so aria-hidden;
 // the caption says what it shows and the button stops it.
 
 const STATIONS = ["order", "measure", "fit", "test", "rack"] as const;
@@ -35,7 +35,7 @@ const placeAt = (worker: number, tick: number): number => (START[worker]! + tick
 // passes off-stage left. Between them the three walk the whole list.
 const orderAt = (worker: number, tick: number): Wrapper => {
 	const laps = Math.floor((START[worker]! + tick) / LOOP);
-	return STRAYS[(worker + laps * START.length) % STRAYS.length]!;
+	return WRAPPERS[(worker + laps * START.length) % WRAPPERS.length]!;
 };
 
 // The rack keeps the tag of the last order to reach it: the worker fewest
@@ -174,7 +174,7 @@ export function Workshop() {
 			<figcaption className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-theme-text-secondary">
 				<span className="max-w-prose">
 					Orders move left to right, each carried by the insect it is built on. It is a toy and
-					every order reaches the rack. The Strays table has each wrapper's real stage.
+					every order reaches the rack.
 				</span>
 				{!reduced && (
 					<button
